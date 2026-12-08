@@ -10,7 +10,7 @@ A MongoDB-backed Telegram filter bot with private-chat central management and pe
 - Connections: `/connect`, `/connections`, `/disconnect`; callback switching in the private panel.
 - Filter replies can be text or supported Telegram media: photo, video, animation, document, audio, voice, sticker, video note, contact, location.
 - Keyword matching in text and media captions; longest matching keyword wins.
-- Text HTML formatting and `{first}`, `{mention}`, `{chat}` placeholders.
+- Text HTML formatting, `{first}`, `{mention}`, `{chat}` placeholders, and inline URL buttons using `[Button label](buttonurl:https://example.com)` syntax.
 - Filter migration `/migrate SOURCE DESTINATION copy|move`.
 - Interactive group permission toggles.
 - Persistent MongoDB deletion queue; `/autodelete on [seconds]` deletes bot command messages and filter replies, default delay 300 seconds; `/autodelete off` disables both.
@@ -40,7 +40,7 @@ Default behavior: bot command messages and filter replies are queued for deletio
 - Use exactly one running polling instance per bot token. Multiple instances cause Telegram `Conflict` errors.
 - Free hosts may sleep, restart or stop containers; a free hosting plan cannot guarantee 24/7 uptime.
 - MongoDB Atlas network access must allow the host's outbound IP (or a suitable network rule). Keep credentials private.
-- Bot API cannot send every possible Telegram service message or preserve every feature of a third-party bot. Buttons, notes, alert buttons, aliases and full markdown parser parity are not implemented in this release.
+- Bot API cannot send every possible Telegram service message or preserve every feature of a third-party bot. This release supports URL buttons via `buttonurl:` syntax, but does not implement alert buttons or full third-party markdown parser parity.
 - The current migration command performs copy/move immediately after validating that both groups are connected; back up MongoDB before using `move`.
 
 ## Troubleshooting
