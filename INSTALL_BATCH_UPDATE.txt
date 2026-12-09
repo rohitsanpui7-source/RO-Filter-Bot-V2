@@ -1,0 +1,36 @@
+RO FILE BOT — MULTI-FILE BATCH UPDATE
+
+Files in this ZIP:
+- batch_feature.py (NEW)
+- main.py (REPLACE existing main.py)
+
+No change is required to database.py, config.py, requirements.txt, or environment variables.
+
+Install:
+1. Download and extract this ZIP.
+2. In your RO-File-Bot GitHub repository, upload batch_feature.py to the repository root.
+3. Replace the existing main.py with the main.py from this ZIP.
+4. Commit the changes.
+5. Redeploy/restart the existing FadeHost service. Keep the same environment variables and MongoDB URI.
+6. Do not delete your MongoDB database or existing files.
+
+Use:
+1. Open a private chat with @MovieZoneXonBot.
+2. Send /batch Season 1
+3. Send each episode as a separate Telegram message.
+4. Send /done
+5. The bot creates ONE link: https://t.me/MovieZoneXonBot?start=batch_CODE
+6. Put that link in the RO Filter Bot V2 movie/series filter download button.
+
+Other commands:
+- /cancel cancels an unfinished batch.
+- /help lists the bot commands.
+
+Important behavior:
+- Up to 50 files per batch.
+- One batch delivery counts as one daily free download.
+- Each sent media message is auto-deleted using DELETE_AFTER_SECONDS.
+- Files are stored as Telegram file_id values in MongoDB; the hosting server does not store the media bytes.
+- The batch upload session is held in bot memory until /done. If the service restarts before /done, that unfinished session is lost.
+- Existing individual file links (start=f_CODE) continue through the original handlers.
+- This package was syntax-checked. It has not been runtime-tested against your live Telegram bot or FadeHost environment. Test with two small sample files before using it for a full season.
